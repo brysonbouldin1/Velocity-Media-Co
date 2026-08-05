@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velocity Media Co. — Build Momentum. Capture More Leads. Grow Faster.</title>
+<meta name="description" content="Velocity Media Co. combines modern websites, CRM technology, automated follow-up, and reputation management into one connected growth system for local and service businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --midnight:#080E18;
+  --navy:#0D1626;
+  --navy-2:#101B30;
+  --panel:#132038;
+  --line:#22314C;
+  --blue:#3366FF;
+  --blue-2:#2451E0;
+  --cyan:#27C2FF;
+  --violet:#7C5CFF;
+  --white:#FFFFFF;
+  --offwhite:#F6F8FC;
+  --slate:#5B6B85;
+  --slate-dark:#8B99B4;
+  --ink:#0B1220;
+
+  --font-head:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+
+  --grad-flow: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
+  --grad-flow-v: linear-gradient(180deg, var(--blue) 0%, var(--violet) 100%);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --maxw: 1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--midnight);
+  color:var(--offwhite);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;letter-spacing:-0.02em;color:var(--white);}
+.section{padding:96px 0;position:relative;background:var(--midnight);}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:16px;height:2px;background:var(--grad-flow);border-radius:2px;}
+h2.h-lg{font-size:clamp(30px,4vw,48px);line-height:1.12;max-width:820px;}
+p.sub{color:var(--slate-dark);font-size:17px;max-width:620px;margin-top:18px;}
+.center{text-align:center;margin-left:auto;margin-right:auto;}
+.center p.sub{margin-left:auto;margin-right:auto;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 24px;border-radius:999px;font-weight:600;font-size:14.5px;
+  letter-spacing:-0.005em;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--grad-flow);color:#04101F;
+  box-shadow:0 8px 22px -10px rgba(51,102,255,.6);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(39,194,255,.55);}
+.btn-primary:active{transform:translateY(0);}
+.btn-ghost{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--line);color:var(--offwhite);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.06);border-color:rgba(51,102,255,.5);transform:translateY(-2px);}
+.btn-dark{background:var(--ink);color:var(--white);}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============ LOGO ============ */
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:34px;height:34px;flex-shrink:0;}
+.logo-word{font-family:var(--font-head);font-weight:700;font-size:19px;color:var(--white);letter-spacing:-0.01em;}
+.logo-word span{color:var(--cyan);}
+
+/* ============ ANNOUNCEMENT BAR ============ */
+.announce{
+  background:var(--navy);
+  border-bottom:1px solid var(--line);
+  font-size:13.5px;
+}
+.announce .wrap{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:10px 32px;text-align:center;flex-wrap:wrap;
+}
+.announce strong{color:var(--white);font-weight:500;}
+.announce a{color:var(--cyan);font-weight:600;border-bottom:1px solid rgba(39,194,255,.4);}
+
+/* ============ NAV ============ */
+header.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,14,24,0.78);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:padding .25s ease;
+}
+.nav .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;transition:padding .25s ease;
+}
+header.nav.compact .wrap{padding:12px 32px;}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:500;color:var(--slate-dark);}
+.nav-links a{transition:color .15s ease;position:relative;padding-bottom:3px;}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--grad-flow);transform:scaleX(0);transform-origin:right;
+  transition:transform .25s ease;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left;}
+.nav-cta{display:flex;align-items:center;gap:18px;}
+.nav-login{font-size:14px;font-weight:600;color:var(--slate-dark);}
+.nav-login:hover{color:var(--white);}
+.nav-toggle{display:none;}
+
+/* ============ HERO ============ */
+.hero{
+  padding:96px 0 60px;
+  position:relative;
+  overflow:hidden;
+  background-color:var(--midnight);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(51,102,255,.28), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(124,92,255,.20), transparent 60%);
+}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(115deg, rgba(39,194,255,0.06) 0px, rgba(39,194,255,0.06) 1px, transparent 1px, transparent 46px);
+  -webkit-mask-image:linear-gradient(100deg, black, transparent 65%);
+  mask-image:linear-gradient(100deg, black, transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.05;max-width:640px;}
+.hero h1 .grad{background:var(--grad-flow);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .sub{font-size:18px;color:var(--slate-dark);max-width:520px;margin-top:22px;}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.trust-line{margin-top:28px;font-size:13.5px;color:var(--slate-dark);display:flex;align-items:center;gap:10px;}
+.trust-line::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);}
+
+/* dashboard visual */
+.dash{
+  background:linear-gradient(180deg, var(--navy-2), var(--panel));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:0 40px 90px -28px rgba(0,0,0,.65), 0 0 0 1px rgba(51,102,255,.06);
+  position:relative;
+}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.dash-dots{display:flex;gap:6px;}
+.dash-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);}
+.dash-title{font-size:12px;color:var(--slate-dark);font-weight:600;}
+.dash-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;}
+.dash-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:16px;
+}
+.dash-card h4{font-size:11.5px;color:var(--slate-dark);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.pipeline-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line);}
+.pipeline-row:last-child{border:none;}
+.pipeline-tag{padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:600;}
+.tag-new{background:rgba(51,102,255,.18);color:#87A5FF;}
+.tag-book{background:rgba(39,194,255,.18);color:#7FDEFF;}
+.tag-won{background:rgba(124,92,255,.18);color:#B9A6FF;}
+.spark{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:8px;}
+.spark i{flex:1;background:var(--grad-flow);border-radius:3px 3px 0 0;opacity:.85;}
+.chat-bubble{background:rgba(255,255,255,0.05);border-radius:10px;padding:8px 10px;font-size:11.5px;margin-bottom:6px;color:var(--slate-dark);}
+.chat-bubble.me{background:rgba(51,102,255,.16);color:#D7E2FF;margin-left:20%;}
+.stat-big{font-family:var(--font-head);font-size:26px;color:var(--white);font-weight:700;}
+.stat-lbl{font-size:11px;color:var(--slate-dark);}
+.review-stars{color:var(--cyan);font-size:13px;letter-spacing:2px;}
+
+/* ============ LOGO STRIP ============ */
+.logostrip{padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy);}
+.logostrip .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.logostrip p{font-size:12.5px;color:var(--slate-dark);text-transform:uppercase;letter-spacing:.08em;font-weight:600;white-space:nowrap;}
+.logostrip .marks{display:flex;gap:36px;flex-wrap:wrap;opacity:.55;}
+.logostrip .marks span{font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--slate-dark);}
+
+/* ============ PROBLEM SECTION ============ */
+.problem{background:var(--navy);}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px;}
+.compare-col{border-radius:var(--radius);padding:30px;border:1px solid var(--line);}
+.compare-col.bad{background:rgba(255,255,255,0.02);}
+.compare-col.good{background:linear-gradient(160deg, rgba(51,102,255,.10), rgba(124,92,255,.06));border-color:rgba(51,102,255,.35);}
+.compare-col h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.compare-col ul li{
+  display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);
+  font-size:14.5px;color:var(--slate-dark);align-items:flex-start;
+}
+.compare-col.good ul li{color:#D7E2FF;}
+.compare-col ul li:last-child{border:none;}
+.ico{width:18px;height:18px;flex-shrink:0;margin-top:2px;}
+
+/* ============ SOLUTIONS ============ */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;}
+.sol-card{
+  background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+  padding:28px;transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  position:relative;overflow:hidden;
+}
+.sol-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad-flow);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.sol-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16);box-shadow:0 18px 34px -20px rgba(0,0,0,.6);}
+.sol-card:hover::before{transform:scaleX(1);}
+.sol-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--grad-flow);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.sol-icon svg{width:22px;height:22px;stroke:#04101F;}
+.sol-card h3{font-size:18px;margin-bottom:10px;}
+.sol-card p{font-size:14.5px;color:var(--slate-dark);margin-bottom:16px;}
+.sol-card ul li{font-size:13px;color:var(--slate-dark);padding:5px 0;display:flex;gap:8px;align-items:flex-start;}
+.sol-card ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:7px;flex-shrink:0;}
+
+/* ============ WEBSITE FEATURE ============ */
+.webfeat{
+  background:linear-gradient(180deg, var(--midnight), var(--navy-2));
+  position:relative;
+}
+.webfeat-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.device-stack{position:relative;padding-top:20px;}
+.device-desktop{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 40px 70px -30px rgba(0,0,0,.65);
+}
+.device-desktop .screen{
+  background:linear-gradient(160deg, var(--navy-2), var(--ink));
+  border-radius:8px;padding:20px;min-height:220px;
+}
+.screen-bar{width:60%;height:8px;border-radius:4px;background:var(--grad-flow);margin-bottom:14px;opacity:.8;}
+.screen-line{height:7px;border-radius:4px;background:rgba(255,255,255,0.08);margin-bottom:8px;}
+.screen-line.w60{width:60%;}
+.screen-line.w80{width:80%;}
+.screen-line.w40{width:40%;}
+.screen-btn{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;background:var(--grad-flow);font-size:10px;color:#04101F;font-weight:700;}
+.device-mobile{
+  position:absolute;bottom:-28px;right:-18px;width:120px;
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;
+  box-shadow:0 30px 50px -20px rgba(0,0,0,.7);
+}
+.device-mobile .screen{background:var(--ink);border-radius:12px;padding:12px 10px;min-height:170px;}
+.webfeat ul.check-list li{
+  display:flex;gap:12px;padding:10px 0;font-size:14.5px;color:var(--slate-dark);align-items:flex-start;
+}
+.webfeat ul.check-list{margin-top:26px;column-count:2;column-gap:24px;}
+.webfeat ul.check-list li{break-inside:avoid;}
+
+/* ============ HOW IT WORKS ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative;}
+.steps::before{
+  content:'';position:absolute;top:26px;left:6%;right:6%;height:2px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan), var(--violet));
+  opacity:.4;
+}
+.step{padding:0 20px;position:relative;}
+.step-num{
+  width:52px;height:52px;border-radius:50%;background:var(--navy-2);border:2px solid var(--blue);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;
+  color:var(--cyan);margin-bottom:20px;position:relative;z-index:2;font-size:17px;
+}
+.step h3{font-size:17.5px;margin-bottom:8px;}
+.step p{font-size:14px;color:var(--slate-dark);}
+
+/* ============ PACKAGES ============ */
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;align-items:stretch;}
+.pack-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 28px;display:flex;flex-direction:column;position:relative;
+}
+.pack-card.pop{
+  border-color:var(--blue);
+  background:linear-gradient(180deg, rgba(51,102,255,.10), var(--panel) 30%);
+  transform:scale(1.02);
+  box-shadow:0 24px 48px -24px rgba(51,102,255,.35);
+}
+.pop-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--grad-flow);color:#04101F;font-size:11.5px;font-weight:700;
+  padding:5px 16px;border-radius:999px;letter-spacing:.03em;
+}
+.pack-name{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:700;margin-bottom:10px;}
+.pack-price{font-family:var(--font-head);font-size:15px;color:var(--slate-dark);margin-bottom:6px;}
+.pack-desc{font-size:14px;color:var(--slate-dark);margin-bottom:22px;}
+.pack-card ul{margin-bottom:26px;flex:1;}
+.pack-card ul li{display:flex;gap:10px;padding:8px 0;font-size:14px;color:#D7E2FF;align-items:flex-start;}
+.pack-card .btn{width:100%;}
+
+/* ============ OUTCOMES ============ */
+.outcomes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px;background:var(--line);border-radius:var(--radius);overflow:hidden;}
+.outcome{background:var(--navy);padding:30px 26px;}
+.outcome .num{font-family:var(--font-head);font-size:13px;color:var(--slate-dark);margin-bottom:14px;}
+.outcome p{font-size:15px;color:var(--white);font-weight:500;}
+
+/* ============ INDUSTRIES ============ */
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px;}
+.ind-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:20px 18px;font-size:14px;font-weight:500;color:var(--offwhite);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .2s ease, background .2s ease;
+}
+.ind-card:hover{border-color:var(--blue);background:rgba(51,102,255,.07);}
+.ind-card svg{width:16px;height:16px;stroke:var(--cyan);flex-shrink:0;}
+
+/* ============ SOCIAL PROOF ============ */
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.proof-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+.proof-stars{color:var(--cyan);font-size:14px;margin-bottom:14px;}
+.proof-quote{font-size:15px;color:#D7E2FF;margin-bottom:20px;min-height:70px;}
+.proof-name{font-size:13.5px;font-weight:600;color:var(--white);}
+.proof-role{font-size:12.5px;color:var(--slate-dark);}
+.placeholder-badge{
+  display:inline-block;margin-top:10px;font-size:10.5px;color:var(--slate-dark);
+  border:1px dashed var(--line);padding:3px 9px;border-radius:6px;
+}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;padding-top:48px;border-top:1px solid var(--line);}
+.stat-row .stat{text-align:center;}
+.stat-row .stat b{font-family:var(--font-head);font-size:34px;color:var(--white);display:block;}
+.stat-row .stat span{font-size:12.5px;color:var(--slate-dark);}
+
+/* ============ WHY VELOCITY ============ */
+.why{background:var(--navy);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:10px;}
+.why-item{display:flex;gap:12px;font-size:14.5px;color:#D7E2FF;align-items:flex-start;}
+.why-item svg{width:18px;height:18px;stroke:var(--cyan);flex-shrink:0;margin-top:2px;}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-photo{
+  aspect-ratio:4/3;border-radius:var(--radius);
+  background:linear-gradient(150deg, var(--navy-2), var(--panel));
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  color:var(--slate-dark);font-size:13px;text-align:center;padding:20px;
+}
+.about-tags{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+.about-tags span{font-size:12.5px;color:var(--slate-dark);border:1px solid var(--line);padding:6px 13px;border-radius:999px;}
+
+/* ============ FAQ ============ */
+.faq{max-width:820px;margin:52px auto 0;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item summary{
+  list-style:none;padding:22px 4px;display:flex;align-items:center;justify-content:space-between;
+  font-size:16px;font-weight:500;color:var(--white);cursor:pointer;
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-plus{width:22px;height:22px;position:relative;flex-shrink:0;}
+.faq-plus::before,.faq-plus::after{content:'';position:absolute;background:var(--cyan);top:50%;left:50%;transform:translate(-50%,-50%);}
+.faq-plus::before{width:14px;height:2px;}
+.faq-plus::after{width:2px;height:14px;transition:transform .2s ease;}
+details[open] .faq-plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+.faq-item p{padding:0 4px 22px;font-size:14.5px;color:var(--slate-dark);max-width:680px;}
+
+/* ============ FINAL CTA ============ */
+.final-cta{
+  background:linear-gradient(135deg, var(--navy-2) 0%, #0F1B36 50%, var(--navy-2) 100%);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  text-align:center;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 50% 0%, rgba(51,102,255,.25), transparent 70%);
+}
+.final-cta .wrap{position:relative;}
+.final-cta h2{font-size:clamp(30px,4.5vw,46px);max-width:700px;margin:0 auto;}
+.final-cta p.sub{margin-left:auto;margin-right:auto;}
+.final-cta .hero-cta{justify-content:center;margin-top:32px;}
+.reassure{margin-top:22px;font-size:13px;color:var(--slate-dark);}
+
+/* ============ FOOTER ============ */
+footer{background:var(--midnight);padding-top:76px;border-top:1px solid var(--line);}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;}
+.foot-col h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--slate-dark);margin-bottom:18px;font-weight:600;}
+.foot-col a,.foot-col li{display:block;font-size:14px;color:var(--slate-dark);padding:6px 0;}
+.foot-col a:hover{color:var(--white);}
+.foot-desc{font-size:14px;color:var(--slate-dark);max-width:280px;margin-top:14px;}
+.foot-social{display:flex;gap:12px;margin-top:20px;}
+.foot-social a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0;}
+.foot-social svg{width:15px;height:15px;stroke:var(--slate-dark);}
+.foot-bottom{
+  border-top:1px solid var(--line);padding:22px 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:12.5px;color:var(--slate-dark);
+}
+.foot-bottom-links{display:flex;gap:20px;flex-wrap:wrap;}
+.foot-legal{font-size:11.5px;color:#3E4C68;max-width:900px;margin:0 auto 20px;text-align:center;line-height:1.6;}
+
+/* ============ STICKY MOBILE CTA ============ */
+.sticky-mobile{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(8,14,24,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:12px 16px;gap:10px;
+}
+.sticky-mobile a{flex:1;text-align:center;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .nav-links, .nav-login{display:none;}
+  .nav-toggle{display:block;}
+  .hero-grid, .webfeat-grid, .why-grid, .about-grid{grid-template-columns:1fr;}
+  .sol-grid,.pack-grid,.outcomes-grid,.proof-grid{grid-template-columns:repeat(2,1fr);}
+  .ind-grid{grid-template-columns:repeat(2,1fr);}
+  .compare{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;gap:34px;}
+  .steps::before{display:none;}
+  .stat-row{grid-template-columns:repeat(2,1fr);gap:30px;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .pack-card.pop{transform:none;}
+  .device-mobile{display:none;}
+  .why-list{grid-template-columns:1fr;}
+  .sticky-mobile{display:flex;}
+  body{padding-bottom:70px;}
+}
+@media (max-width:600px){
+  .section{padding:76px 0;}
+  .sol-grid,.pack-grid,.outcomes-grid,.proof-grid,.ind-grid,.stat-row{grid-template-columns:1fr;}
+  .webfeat ul.check-list{column-count:1;}
+  .foot-grid{grid-template-columns:1fr;}
+  .compare-col{padding:22px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="announce">
+  <div class="wrap">
+    <span><strong>Your growth systems should work even when you're not.</strong></span>
+    <a href="#contact">Schedule a Free Growth Assessment →</a>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="30" x2="40" y2="4" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#3366FF"/>
+            <stop offset="1" stop-color="#27C2FF"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 14 L8 12" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+        <path d="M0 20 L9 17" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <path d="M0 26 L10 22" stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <path d="M10 10 L22 32 L38 4" stroke="url(#lg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="38" cy="4" r="3.2" fill="#27C2FF"/>
+      </svg>
+      <span class="logo-word">Velocity<span> Media Co.</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#solutions">Solutions</a>
+      <a href="#website">Websites</a>
+      <a href="#automation">Automation</a>
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#faq">Resources</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="nav-login">Client Login</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Book a Strategy Call</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="reveal in">The Digital Growth System <span class="grad">Your Business Has Been Missing</span></h1>
+      <p class="sub reveal in">Velocity Media Co. combines modern website development, CRM technology, automated follow-up, reputation management, lead generation, and customer communication into one connected growth platform.</p>
+      <div class="hero-cta reveal in">
+        <a href="#contact" class="btn btn-primary">Book a Free Strategy Call</a>
+        <a href="#solutions" class="btn btn-ghost">Explore Our Solutions</a>
+      </div>
+      <div class="trust-line reveal in">Built for businesses that are ready to move faster.</div>
+    </div>
+
+    <div class="dash reveal in">
+      <div class="dash-top">
+        <div class="dash-dots"><span></span><span></span><span></span></div>
+        <div class="dash-title">Velocity Growth Dashboard</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4>Pipeline</h4>
+          <div class="pipeline-row"><span>Sarah M. — Kitchen remodel</span><span class="pipeline-tag tag-new">New</span></div>
+          <div class="pipeline-row"><span>Reyes Dental — Cleaning</span><span class="pipeline-tag tag-book">Booked</span></div>
+          <div class="pipeline-row"><span>Turner Roofing — Estimate</span><span class="pipeline-tag tag-won">Won</span></div>
+          <h4 style="margin-top:16px;">Weekly Inquiries</h4>
+          <div class="spark">
+            <i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i>
+            <i style="height:85%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:75%"></i>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="dash-card">
+            <h4>Conversations</h4>
+            <div class="chat-bubble">"Do you have anything open Thursday?"</div>
+            <div class="chat-bubble me">Yes! 2:00 PM works — confirm?</div>
+          </div>
+          <div class="dash-card">
+            <h4>Reviews</h4>
+            <div class="stat-big">4.9</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="stat-lbl">+18 this month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logostrip">
+  <div class="wrap">
+    <p>Built to work alongside the tools you already run</p>
+    <div class="marks">
+      <span>Web</span><span>CRM</span><span>SMS</span><span>Email</span><span>Calendar</span><span>Reviews</span><span>Analytics</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEM SECTION ============ -->
+<section class="section problem" id="problem">
+  <div class="wrap">
+    <div class="eyebrow">The real problem</div>
+    <h2 class="h-lg reveal">Most Businesses Don't Have a Lead Problem. They Have a Follow-Up Problem.</h2>
+    <p class="sub reveal">Leads are coming in — the trouble starts after. Scattered tools, slow responses, and manual busywork let opportunities slip through before anyone notices.</p>
+
+    <div class="compare">
+      <div class="compare-col bad reveal">
+        <h3>A fragmented business</h3>
+        <ul>
+          <li>Outdated website that doesn't convert</li>
+          <li>Missed calls that become missed revenue</li>
+          <li>Slow lead response times</li>
+          <li>Leads scattered across five different tools</li>
+          <li>Manual appointment reminders</li>
+          <li>Inconsistent review requests</li>
+          <li>No clear view of the sales pipeline</li>
+          <li>Prospects who quietly disappear</li>
+        </ul>
+      </div>
+      <div class="compare-col good reveal">
+        <h3>A connected Velocity system</h3>
+        <ul>
+          <li>A website built to generate inquiries, not just describe the business</li>
+          <li>Every call and message tracked and answered</li>
+          <li>Automated response within minutes, day or night</li>
+          <li>One organized view of every lead and conversation</li>
+          <li>Reminders and confirmations sent automatically</li>
+          <li>Review requests that go out on their own</li>
+          <li>A visual pipeline showing exactly where revenue stands</li>
+          <li>Follow-up that never forgets a prospect</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="eyebrow">One connected system</div>
+    <h2 class="h-lg reveal">Every Tool Your Business Needs to Win More Customers</h2>
+    <p class="sub reveal">Not a bundle of disconnected software — a single growth system where your website, CRM, messaging, scheduling, and marketing all work from the same information.</p>
+
+    <div class="sol-grid" id="automation">
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>Modern Website Development</h3>
+        <p>Fast, mobile-first websites designed to generate inquiries and appointments — your best salesperson, working around the clock.</p>
+        <ul><li>Conversion-focused design</li><li>Lead-capture forms & scheduling</li><li>Fast loading, SEO-ready structure</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-6 4 3 5-8"/></svg></div>
+        <h3>CRM & Pipeline Management</h3>
+        <p>One organized place to see every lead, conversation, and opportunity — no more guessing where a deal stands.</p>
+        <ul><li>Visual opportunity pipelines</li><li>Lead-source tracking</li><li>Full conversation history</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 8-16 8V4z"/></svg></div>
+        <h3>Automated Lead Follow-Up</h3>
+        <p>Text, email, and voicemail sequences that respond fast and keep leads warm — without adding to your to-do list.</p>
+        <ul><li>Missed-call text-back</li><li>Nurture & re-engagement sequences</li><li>Automated appointment reminders</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>Online Scheduling</h3>
+        <p>Customers book straight from your website, Google profile, or a text — any time, without the back-and-forth.</p>
+        <ul><li>24/7 booking with confirmations</li><li>Calendar sync</li><li>Fewer no-shows</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 17.3l-6.2 3.3 1.2-6.9L2 8.9l7-1L12 2l3 5.9 7 1-5 4.8 1.2 6.9z"/></svg></div>
+        <h3>Reputation Management</h3>
+        <p>Automated requests, simple links, and organized responses that keep new, positive reviews coming in.</p>
+        <ul><li>Automated review requests</li><li>Feedback routing</li><li>Reputation monitoring</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Unified Business Communications</h3>
+        <p>Texts, emails, calls, forms, and social messages — all in one inbox, so nothing gets missed.</p>
+        <ul><li>One centralized inbox</li><li>Complete conversation history</li><li>Easier team collaboration</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>AI-Powered Customer Engagement</h3>
+        <p>Practical AI that answers common questions and qualifies leads after hours — supporting your team, not replacing it.</p>
+        <ul><li>AI website chat</li><li>After-hours lead capture</li><li>Suggested response drafts</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+        <h3>Email & SMS Marketing</h3>
+        <p>Targeted campaigns that bring past customers back and keep new leads engaged until they're ready to buy.</p>
+        <ul><li>Segmented, targeted campaigns</li><li>Database reactivation</li><li>Performance reporting</li></ul>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 16l4-6 4 4 5-9"/></svg></div>
+        <h3>Reporting & Analytics</h3>
+        <p>Clear, plain-language reporting on leads, appointments, conversion rates, and pipeline value — no vanity metrics.</p>
+        <ul><li>Lead source breakdown</li><li>Conversion & pipeline value</li><li>Campaign performance</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEBSITE FEATURE ============ -->
+<section class="section webfeat" id="website">
+  <div class="wrap webfeat-grid">
+    <div class="reveal">
+      <div class="eyebrow">Website development</div>
+      <h2 class="h-lg">A Better Website Is Only the Beginning</h2>
+      <p class="sub">We build websites as the foundation of a connected growth system — designed to generate inquiries, not just describe the business.</p>
+      <ul class="check-list">
+        <li>Original, professional design</li>
+        <li>Mobile-first layouts</li>
+        <li>Fast-loading pages</li>
+        <li>Strategic calls to action</li>
+        <li>Quote-request forms</li>
+        <li>Online scheduling built in</li>
+        <li>Phone and text actions</li>
+        <li>Customer reviews on display</li>
+        <li>Service-area content</li>
+        <li>Search optimization fundamentals</li>
+        <li>Analytics and tracking</li>
+        <li>CRM integration</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="margin-top:30px;">Request a Website Assessment</a>
+    </div>
+
+    <div class="device-stack reveal">
+      <div class="device-desktop">
+        <div class="screen">
+          <div class="screen-bar"></div>
+          <div class="screen-line w80"></div>
+          <div class="screen-line w60"></div>
+          <div class="screen-line w40"></div>
+          <div class="screen-btn">Book Now</div>
+        </div>
+      </div>
+      <div class="device-mobile">
+        <div class="screen">
+          <div class="screen-bar" style="width:80%;"></div>
+          <div class="screen-line w80"></div>
+          <div class="screen-line w60"></div>
+          <div class="screen-btn" style="margin-top:20px;">Call Us</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow center" style="display:block;text-align:center;">How it works</div>
+    <h2 class="h-lg center reveal">From First Conversation to a Fully Connected System</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><h3>Discover</h3><p>We learn about your company, customers, current systems, and growth goals.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h3>Build</h3><p>We create your website, CRM, workflows, calendars, and messaging assets.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h3>Launch</h3><p>We connect your tools, test the customer journey, train your team, and launch.</p></div>
+      <div class="step reveal"><div class="step-num">4</div><h3>Optimize</h3><p>We monitor performance, refine workflows, and help the system evolve with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section class="section" style="background:var(--navy);" id="packages">
+  <div class="wrap">
+    <div class="eyebrow center" style="display:block;text-align:center;">Packages</div>
+    <h2 class="h-lg center reveal">Choose the Level of Growth Support That Fits</h2>
+    <p class="sub center reveal">Every package is built on the same connected foundation — the difference is how much automation and strategy you need.</p>
+
+    <div class="pack-grid">
+      <div class="pack-card reveal">
+        <div class="pack-name">Launch</div>
+        <div class="pack-price">Starting at — custom quote</div>
+        <p class="pack-desc">For businesses establishing a stronger digital foundation.</p>
+        <ul>
+          <li>Professional website</li>
+          <li>Lead-capture forms</li>
+          <li>CRM setup</li>
+          <li>Unified inbox</li>
+          <li>Online scheduling</li>
+          <li>Basic automated follow-up</li>
+          <li>Missed-call text-back</li>
+          <li>Hosting and support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Get Started</a>
+      </div>
+
+      <div class="pack-card pop reveal">
+        <div class="pop-badge">Most Popular</div>
+        <div class="pack-name">Accelerate</div>
+        <div class="pack-price">Starting at — custom quote</div>
+        <p class="pack-desc">For established businesses ready for more automation and conversion tools.</p>
+        <ul>
+          <li>Everything in Launch</li>
+          <li>Advanced workflows</li>
+          <li>Reputation management</li>
+          <li>Email and text campaigns</li>
+          <li>Pipeline customization</li>
+          <li>Database reactivation</li>
+          <li>Reporting dashboard</li>
+          <li>Ongoing optimization</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+      </div>
+
+      <div class="pack-card reveal">
+        <div class="pack-name">Scale</div>
+        <div class="pack-price">Custom</div>
+        <p class="pack-desc">For businesses needing more locations, users, and strategic support.</p>
+        <ul>
+          <li>Everything in Accelerate</li>
+          <li>Multi-location functionality</li>
+          <li>Advanced reporting</li>
+          <li>Custom integrations</li>
+          <li>AI engagement tools</li>
+          <li>Sales process consulting</li>
+          <li>Custom funnels & landing pages</li>
+          <li>Quarterly growth reviews</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Build My Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOMES ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Outcomes</div>
+    <h2 class="h-lg reveal">Less Manual Work. More Business Momentum.</h2>
+    <div class="outcomes-grid">
+      <div class="outcome reveal"><div class="num">01</div><p>Respond to leads faster</p></div>
+      <div class="outcome reveal"><div class="num">02</div><p>Generate more appointments</p></div>
+      <div class="outcome reveal"><div class="num">03</div><p>Reduce missed opportunities</p></div>
+      <div class="outcome reveal"><div class="num">04</div><p>Improve customer communication</p></div>
+      <div class="outcome reveal"><div class="num">05</div><p>Build a stronger online reputation</p></div>
+      <div class="outcome reveal"><div class="num">06</div><p>Save administrative time</p></div>
+      <div class="outcome reveal"><div class="num">07</div><p>Create a consistent sales process</p></div>
+      <div class="outcome reveal"><div class="num">08</div><p>Understand where leads come from</p></div>
+      <div class="outcome reveal"><div class="num">09</div><p>Scale without adding staff right away</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section class="section" style="background:var(--navy);" id="industries">
+  <div class="wrap">
+    <div class="eyebrow">Industries</div>
+    <h2 class="h-lg reveal">Built to Adapt to How Your Business Actually Works</h2>
+    <p class="sub reveal">Every industry page is tailored — same connected system, tuned to the language and workflow of your business.</p>
+    <div class="ind-grid">
+      <a class="ind-card reveal" href="#">Home Services <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Roofing & Contractors <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">HVAC & Plumbing <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Electrical <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Restoration <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Landscaping <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Legal & Financial <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Medical & Dental <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Wellness & Aesthetics <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Real Estate <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Automotive <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="ind-card reveal" href="#">Fitness & Local Retail <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Results</div>
+    <h2 class="h-lg reveal">What Working With Velocity Looks Like</h2>
+    <p class="sub reveal">Testimonials and figures below are placeholders and will be replaced with verified customer results.</p>
+
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"[Client quote placeholder — to be replaced with a verified testimonial describing the impact of the connected system.]"</p>
+        <div class="proof-name">Client Name</div>
+        <div class="proof-role">Business Owner, Industry</div>
+        <div class="placeholder-badge">Placeholder — pending approval</div>
+      </div>
+      <div class="proof-card reveal">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"[Client quote placeholder — to be replaced with a verified testimonial describing response time or booking improvements.]"</p>
+        <div class="proof-name">Client Name</div>
+        <div class="proof-role">Business Owner, Industry</div>
+        <div class="placeholder-badge">Placeholder — pending approval</div>
+      </div>
+      <div class="proof-card reveal">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"[Client quote placeholder — to be replaced with a verified testimonial describing review growth or revenue impact.]"</p>
+        <div class="proof-name">Client Name</div>
+        <div class="proof-role">Business Owner, Industry</div>
+        <div class="placeholder-badge">Placeholder — pending approval</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat reveal"><b>—</b><span>Avg. response time improvement*</span></div>
+      <div class="stat reveal"><b>—</b><span>Increase in booked appointments*</span></div>
+      <div class="stat reveal"><b>—</b><span>New reviews generated*</span></div>
+      <div class="stat reveal"><b>—</b><span>Client satisfaction score*</span></div>
+    </div>
+    <p style="font-size:11.5px;color:var(--slate-dark);margin-top:14px;">*Figures shown as placeholders until verified performance data is available.</p>
+  </div>
+</section>
+
+<!-- ============ WHY VELOCITY ============ -->
+<section class="section why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="eyebrow">Why Velocity</div>
+      <h2 class="h-lg">Technology Is Easy to Buy. Making It Work Together Is the Hard Part.</h2>
+    </div>
+    <div class="reveal">
+      <p class="sub" style="max-width:none;">Velocity Media Co. combines technology, strategy, implementation, design, automation, and ongoing support — so nothing sits half-connected.</p>
+      <div class="why-list">
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Built around business outcomes</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Customized to each customer</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Modern design and development</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>One connected system</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Hands-on implementation</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Clear onboarding process</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Practical, useful automation</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Ongoing support, not a handoff</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Scalable, flexible packages</div>
+        <div class="why-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No unnecessary technical jargon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">Founder photo / team photography placeholder</div>
+    <div class="reveal">
+      <div class="eyebrow">About Velocity</div>
+      <h2 class="h-lg">A Growth Partner, Not a Faceless Vendor</h2>
+      <p class="sub" style="max-width:none;">Velocity Media Co. was created to help businesses escape fragmented technology, outdated websites, inconsistent follow-up, and missed opportunities. We design connected digital systems that help companies move faster, communicate better, and create a more professional customer experience.</p>
+      <div class="about-tags">
+        <span>Founder story — coming soon</span>
+        <span>Company values</span>
+        <span>Service area</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" style="background:var(--navy);" id="faq">
+  <div class="wrap" style="text-align:center;">
+    <div class="eyebrow" style="display:inline-flex;">FAQ</div>
+    <h2 class="h-lg center reveal">Questions Business Owners Ask Us</h2>
+  </div>
+  <div class="faq">
+    <details class="faq-item"><summary>What does Velocity Media Co. do? <span class="faq-plus"></span></summary><p>We build connected digital growth systems — websites, CRM, automated follow-up, scheduling, and reputation management — that work together to help you capture and convert more customers.</p></details>
+    <details class="faq-item"><summary>Is this only website development? <span class="faq-plus"></span></summary><p>No. A website is often the starting point, but the system also includes lead tracking, automated communication, scheduling, and reporting.</p></details>
+    <details class="faq-item"><summary>What type of businesses do you work with? <span class="faq-plus"></span></summary><p>Local service businesses, contractors, professional services, medical and wellness practices, real estate, automotive, and other small to midsize companies.</p></details>
+    <details class="faq-item"><summary>Can you replace our current website? <span class="faq-plus"></span></summary><p>Yes. We can design and launch a new website built to convert, connected to the rest of your growth system.</p></details>
+    <details class="faq-item"><summary>Can you migrate our contacts? <span class="faq-plus"></span></summary><p>Yes, existing contacts and customer records can typically be migrated as part of setup.</p></details>
+    <details class="faq-item"><summary>Do we need to replace every tool we currently use? <span class="faq-plus"></span></summary><p>Not necessarily. We'll review what you're using and recommend what to consolidate versus what to keep.</p></details>
+    <details class="faq-item"><summary>Does the system support texting and email? <span class="faq-plus"></span></summary><p>Yes, texting and email are both part of the unified communication and automation tools.</p></details>
+    <details class="faq-item"><summary>Can customers schedule appointments online? <span class="faq-plus"></span></summary><p>Yes. Customers can book directly from your website, Google profile, or a text conversation.</p></details>
+    <details class="faq-item"><summary>Can you automate review requests? <span class="faq-plus"></span></summary><p>Yes, review requests can be sent automatically after an appointment or completed job.</p></details>
+    <details class="faq-item"><summary>Will you set everything up for us? <span class="faq-plus"></span></summary><p>Yes. Our team handles setup, connects your tools, and tests the customer journey before launch.</p></details>
+    <details class="faq-item"><summary>Do you offer ongoing support? <span class="faq-plus"></span></summary><p>Yes, ongoing support and optimization are included as part of our packages.</p></details>
+    <details class="faq-item"><summary>How long does implementation take? <span class="faq-plus"></span></summary><p>Timelines vary based on the scope of your package and how many systems are involved — we'll walk you through a plan during onboarding.</p></details>
+    <details class="faq-item"><summary>Can the system grow with our business? <span class="faq-plus"></span></summary><p>Yes, packages are designed to scale as you add locations, users, or campaigns.</p></details>
+    <details class="faq-item"><summary>Is training included? <span class="faq-plus"></span></summary><p>Yes, we train your team on the tools and workflows relevant to your business.</p></details>
+    <details class="faq-item"><summary>Do you work with multiple locations? <span class="faq-plus"></span></summary><p>Yes, multi-location support is available as part of our Scale package.</p></details>
+    <details class="faq-item"><summary>Can you build custom packages? <span class="faq-plus"></span></summary><p>Yes, we can tailor a package around your specific goals and current systems.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section final-cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="display:inline-flex;">Get started</div>
+    <h2 class="h-lg reveal">Ready to Put Your Growth on Autopilot?</h2>
+    <p class="sub reveal">Let's identify where your business is losing opportunities and build a connected digital system designed to capture, nurture, and convert more of them.</p>
+    <div class="hero-cta reveal">
+      <a href="#" class="btn btn-primary">Book My Free Growth Assessment</a>
+      <a href="tel:+10000000000" class="btn btn-ghost">Call Velocity Media Co.</a>
+    </div>
+    <p class="reassure reveal">No pressure. No generic sales pitch. Just a practical conversation about your business and its growth opportunities.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a href="#" class="logo">
+          <svg class="logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 14 L8 12" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+            <path d="M0 20 L9 17" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <path d="M0 26 L10 22" stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+            <path d="M10 10 L22 32 L38 4" stroke="url(#lg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="38" cy="4" r="3.2" fill="#27C2FF"/>
+          </svg>
+          <span class="logo-word">Velocity<span> Media Co.</span></span>
+        </a>
+        <p class="foot-desc">A connected digital growth system for local and service businesses — websites, CRM, automation, and reputation management, working as one.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Solutions</h5>
+        <a href="#website">Website Development</a>
+        <a href="#solutions">CRM & Pipeline</a>
+        <a href="#automation">Marketing Automation</a>
+        <a href="#solutions">Reputation Management</a>
+        <a href="#solutions">Online Scheduling</a>
+      </div>
+      <div class="foot-col">
+        <h5>Industries</h5>
+        <a href="#industries">Home Services</a>
+        <a href="#industries">Professional Services</a>
+        <a href="#industries">Medical & Dental</a>
+        <a href="#industries">Real Estate</a>
+        <a href="#industries">Automotive</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#about">About</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq">Resources</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Client Login</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:+10000000000">(000) 000-0000</a>
+        <a href="mailto:hello@velocitymediaco.com">hello@velocitymediaco.com</a>
+        <a href="#contact">Book a Strategy Call</a>
+      </div>
+    </div>
+
+    <p class="foot-legal">Velocity Media Co. provides website development, CRM, and marketing automation services on behalf of client businesses. Messaging and communication features are subject to applicable carrier terms and consent requirements. See our SMS Terms and Privacy Policy for details.</p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Velocity Media Co. All rights reserved.</span>
+      <div class="foot-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">SMS Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="sticky-mobile">
+  <a href="tel:+10000000000" class="btn btn-ghost btn-sm">Call</a>
+  <a href="sms:+10000000000" class="btn btn-ghost btn-sm">Text</a>
+  <a href="#contact" class="btn btn-primary btn-sm">Book a Call</a>
+</div>
+
+<script>
+// Sticky nav compact on scroll
+const nav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('compact', window.scrollY > 40);
+}, {passive:true});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
